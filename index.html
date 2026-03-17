@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بث مباشر يوتيوب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff2d55;
+            --red2: #ff6b35;
+            --purple: #7c3aed;
+            --blue: #2563eb;
+            --dark: #07070f;
+            --dark2: #0d0d1f;
+            --card: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e8e8f0;
+            --muted: #6b6b8a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── خلفية متحركة ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 10%, rgba(124, 58, 237, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 45, 85, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 50% 50%, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── هيدر ─── */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 28px;
+            height: 66px;
+            background: rgba(7, 7, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--red), var(--purple), transparent);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--red), var(--red2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 16px rgba(255, 45, 85, 0.4);
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #c0c0e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 45, 85, 0.15);
+            border: 1px solid rgba(255, 45, 85, 0.35);
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--red);
+            border-radius: 50%;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7)
+            }
+        }
+
+        .stats {
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .stat-pill strong {
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        /* ─── المحتوى الرئيسي ─── */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 18px;
+            height: calc(100vh - 66px);
+        }
+
+        /* ─── قسم الفيديو ─── */
+        .video-section {
+            flex: 2.2;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .video-card {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow:
+                0 0 0 1px rgba(124, 58, 237, 0.1),
+                0 20px 60px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            position: relative;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--purple), var(--blue));
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        /* ─── قسم الدردشة ─── */
+        .chat-section {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow:
+                0 0 0 1px rgba(255, 45, 85, 0.05),
+                0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .chat-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .chat-header {
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .chat-header-info {
+            flex: 1;
+        }
+
+        .chat-header-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .chat-header-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        #chatbox {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            scroll-behavior: smooth;
+        }
+
+        #chatbox::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #chatbox::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #chatbox::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.4);
+            border-radius: 10px;
+        }
+
+        .chat-message {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 10px 13px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13.5px;
+            line-height: 1.65;
+            animation: msgIn 0.35s ease;
+            word-break: break-word;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .chat-message:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        @keyframes msgIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .msg-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .author {
+            font-weight: 700;
+            font-size: 13px;
+            background: linear-gradient(90deg, #f472b6, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .msg-text {
+            color: #d0d0e8;
+        }
+
+        .no-chat {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--muted);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .no-chat .big-icon {
+            font-size: 48px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .no-chat p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ─── شريط الحالة ─── */
+        .status-bar {
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: blink 2s infinite;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 850px) {
+            body {
+                overflow: auto;
+            }
+
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .video-card {
+                height: 220px;
+            }
+
+            .chat-section {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">▶</div>
+            <span class="logo-text">بث مباشر</span>
+        </div>
+
+        <div class="live-pill">
+            <div class="live-dot"></div>
+            LIVE
+        </div>
+
+        <div class="stats">
+            <div class="stat-pill">👁 <strong id="visitor-count">...</strong> زيارة</div>
+            <a href="archive.html" style="
+        display:flex;align-items:center;gap:6px;
+        text-decoration:none;
+        background:rgba(124,58,237,0.15);
+        border:1px solid rgba(124,58,237,0.3);
+        color:#a78bfa;
+        font-size:13px;font-weight:700;
+        padding:5px 14px;border-radius:30px;
+        transition:all 0.2s;
+      ">📦 الأرشيف</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ── الفيديو ── -->
+        <div class="video-section">
+            <div class="video-card">
+                <div class="video-overlay"></div>
+                <iframe src="https://www.youtube.com/embed/6bY4eT4eZV8?autoplay=1&mute=0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- ── الدردشة ── -->
+        <div class="chat-section">
+            <iframe id="yt-chat"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+
+    <script>
+        // ── تحديد نطاق الموقع وتحميل دردشة يوتيوب مباشرة
+        const VIDEO_ID = "6bY4eT4eZV8";
+        const domain = window.location.hostname || "localhost";
+        document.getElementById("yt-chat").src =
+            `https://www.youtube.com/live_chat?v=${VIDEO_ID}&embed_domain=${domain}`;
+
+        // ── عداد الزيارات ─────────────────────────────────────────────
+        fetch("https://api.countapi.xyz/hit/laren-live-site/visits")
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById("visitor-count").textContent =
+                    data.value.toLocaleString("ar");
+            })
+            .catch(() => {
+                document.getElementById("visitor-count").textContent = "•••";
+            });
+    </script>
+
+</body>
+
+</html>

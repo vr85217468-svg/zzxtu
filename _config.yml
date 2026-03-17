@@ -1,0 +1,14 @@
+# GitHub Pages Jekyll Config
+# This file replaces the need for .nojekyll
+
+# تعطيل معالجة Jekyll وعرض الملفات كما هي
+plugins: []
+include:
+  - "*.html"
+  - "*.css"
+  - "*.js"
+  - "*.json"
+  - "*.py"
+
+# منع Jekyll من حذف أي ملفات
+exclude: []
